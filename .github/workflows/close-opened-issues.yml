@@ -1,0 +1,29 @@
+# Reusable: when a PR closes without merging, close the issues it opened.
+# A PR lists issues it created as `Opens #N` (several: `Opens #1, #2`); those are closed
+# as "not planned". `Tracks #N` (a reused, pre-existing issue) is left alone.
+# Same-repo issues only: the job's token cannot write to other repositories.
+name: Close issues opened by an unmerged PR
+on:
+  workflow_call:
+jobs:
+  close:
+    if: ${{ !github.event.pull_request.merged }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Close opened issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          nums=$(printf '%s\n' "$BODY" | grep -oE 'Opens #[0-9]+(, *#[0-9]+)*' | grep -oE '[0-9]+' | sort -un || true)
+          [ -n "$nums" ] || { echo "No 'Opens #N' in the PR body."; exit 0; }
+          for n in $nums; do
+            state=$(gh issue view "$n" -R "$REPO" --json state -q .state)
+            if [ "$state" != OPEN ]; then echo "#$n is $state; skipped."; continue; fi
+            gh issue close "$n" -R "$REPO" --reason "not planned" \
+              --comment "Closed automatically: #$PR, which opened this issue, was closed without merging."
+          done

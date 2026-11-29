@@ -36,5 +36,28 @@ they are created in each one.
 ## The .context rule
 
 Whenever a PR records a gap or todo in a repo's `.context/gaps.md` or `.context/todos.md`,
-the same PR opens its issue here, writes `**Issue:** #N` (and `**Blocked by:** …` when it has blockers) at the end of the item, and lists
-`Tracks #N` in the PR body. The PR that resolves it deletes the item and says `Closes #N`.
+the same PR opens its issue in that repository (or reuses a matching open one), writes `**Issue:** #N`
+(and `**Blocked by:** …` when it has blockers) at the end of the item, and lists the issue in the PR
+body: `Opens #N` for an issue the PR created, `Tracks #N` for a reused one. The PR that resolves an item
+deletes it and says `Closes #N`; `dev` is the default branch, so merging into `dev` closes the issue.
+
+## Workflows
+
+`close-opened-issues.yml` (reusable): when a PR closes without merging, it closes each same-repo issue
+the PR body lists as `Opens #N` (or `Opens #1, #2`) as "not planned", with a comment naming the PR.
+`Tracks #N` issues are left alone. Each repository enables it with a caller in `.github/workflows/`:
+
+```yaml
+name: Close issues opened by an unmerged PR
+on:
+  pull_request:
+    types: [closed]
+permissions:
+  issues: write
+jobs:
+  close:
+    uses: odyssey-athena/.github/.github/workflows/close-opened-issues.yml@main
+```
+
+It needs Actions allowed in the org settings. A run takes seconds (billed as one minute against
+the free plan's 2,000 monthly private-repo minutes); merged PRs skip the job.
