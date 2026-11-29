@@ -1,0 +1,46 @@
+name: Gap
+description: A known shortcoming accepted for now (recorded in a repo's .context/gaps.md).
+title: "Gap: "
+labels: ["type: gap"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A gap is a deliberate or known shortcoming that is accepted for now. Every gap also lives in
+        the repo's `.context/gaps.md`, and that item ends with `**Issue:** #<this issue>`.
+        Add one `priority: P0`–`P3` label after filing.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Where this sits in the system and what led here.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong, missing or weaker than the intended design, and who or what it affects.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Files and lines, logs, PRs, test output or runs that show it.
+    validations:
+      required: true
+  - type: textarea
+    id: direction
+    attributes:
+      label: Proposed direction
+      description: The intended fix, if one is known, and what it depends on.
+    validations:
+      required: false
+  - type: input
+    id: context-item
+    attributes:
+      label: .context item
+      description: Path and heading of the matching item, e.g. `.context/gaps.md` → "Entity state is in memory".
+    validations:
+      required: true

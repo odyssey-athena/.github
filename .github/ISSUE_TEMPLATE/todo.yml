@@ -1,0 +1,46 @@
+name: Todo
+description: Agreed work not yet done (recorded in a repo's .context/todos.md).
+title: "Todo: "
+labels: ["type: todo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A todo is agreed work that has not been done yet. Every todo also lives in the repo's
+        `.context/todos.md`, and that item ends with `**Issue:** #<this issue>`.
+        Add one `priority: P0`–`P3` label after filing.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Where this sits in the system and what led to the decision to do it.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What the work fixes or enables, and what happens if it is not done.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Files and lines, logs, PRs, discussions or runs that motivate it.
+    validations:
+      required: true
+  - type: textarea
+    id: direction
+    attributes:
+      label: Proposed direction
+      description: The agreed approach, what it depends on, and how done is checked.
+    validations:
+      required: false
+  - type: input
+    id: context-item
+    attributes:
+      label: .context item
+      description: Path and heading of the matching item, e.g. `.context/todos.md` → "Persist the directory".
+    validations:
+      required: true

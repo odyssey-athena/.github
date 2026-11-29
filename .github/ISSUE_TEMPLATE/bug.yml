@@ -1,0 +1,37 @@
+name: Bug
+description: Something is broken or behaves differently from what it should.
+title: "Bug: "
+labels: ["type: bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Add one `priority: P0`–`P3` label after filing.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Which service, branch or track, and what you were doing.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What happened, what should have happened, and how to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Logs, errors, request ids, screenshots, failing tests, SHAs.
+    validations:
+      required: true
+  - type: textarea
+    id: direction
+    attributes:
+      label: Proposed direction
+      description: Suspected cause or fix, if known.
+    validations:
+      required: false
