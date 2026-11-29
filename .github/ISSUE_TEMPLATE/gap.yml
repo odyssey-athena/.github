@@ -37,6 +37,16 @@ body:
       description: The intended fix, if one is known, and what it depends on.
     validations:
       required: false
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: |
+        Issues this one is blocked by (`#N` in this repo, `odyssey-athena/<repo>#N` elsewhere), or `None`.
+        Also add each as a "blocked by" relationship on the issue.
+      value: None
+    validations:
+      required: true
   - type: input
     id: context-item
     attributes:
